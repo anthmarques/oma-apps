@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=YouTube
+Comment=YouTube Web App
+Exec=omarchy-launch-webapp https://www.youtube.com
+Terminal=false
+Type=Application
+Icon=/home/anthony/.local/share/icons/hicolor/256x256/apps/youtube.png
+StartupNotify=true

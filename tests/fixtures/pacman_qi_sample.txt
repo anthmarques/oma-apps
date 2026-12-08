@@ -1,0 +1,88 @@
+Name            : firefox
+Version         : 134.0-1
+Description     : Fast, Private & Safe Web Browser
+Architecture    : x86_64
+URL             : https://www.mozilla.org/firefox/
+Licenses        : MPL-2.0
+Groups          : None
+Provides        : None
+Depends On      : gtk3  libxt  nss
+Optional Deps   : ffmpeg: H264/AAC/MP3 video decoding [installed]
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 245.50 MiB
+Packager        : Arch Maintainer <dev@archlinux.org>
+Build Date      : Mon Nov  2 10:12:00 2026
+Install Date    : Thu Nov  5 04:44:39 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : SHA-256 Sum
+
+Name            : bash
+Version         : 5.3.20-1
+Description     : The GNU Bourne Again shell
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/bash/bash.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : sh
+Depends On      : readline  glibc  ncurses
+Optional Deps   : None
+Required By     : base  pacman  systemd
+                  xz  zlib
+Optional For    : openssh  tzdata
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 9.59 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Sep 15 20:47:19 2026
+Install Date    : Sat Nov 14 18:22:05 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : SHA-256 Sum
+
+Name            : spotify
+Version         : 1.2.50-1
+Description     : A proprietary music streaming service
+Architecture    : x86_64
+URL             : https://www.spotify.com
+Licenses        : custom
+Groups          : None
+Provides        : None
+Depends On      : alsa-lib  gtk3
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1.10 GiB
+Packager        : AUR User <user@example.com>
+Build Date      : Wed Nov 18 09:00:00 2026
+Install Date    : Thu Nov 19 12:30:00 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : liborphan
+Version         : 0.4.2-1
+Description     : Unused helper library
+Architecture    : x86_64
+URL             : None
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 512.00 KiB
+Packager        : Arch Maintainer <dev@archlinux.org>
+Build Date      : Mon Oct  1 08:00:00 2026
+Install Date    : Tue Oct  2 08:15:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : SHA-256 Sum

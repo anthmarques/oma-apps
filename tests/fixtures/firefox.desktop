@@ -1,0 +1,17 @@
+[Desktop Entry]
+Version=1.0
+Name=Firefox
+Name[da]=Firefox Browser
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Comment[pt]=Navegue na Web
+Comment[pt_BR]=Navegue pela Web com privacidade
+Exec=/usr/lib/firefox/firefox %u
+Icon=firefox
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+
+[Desktop Action new-window]
+Name=Open a New Window
+Exec=/usr/lib/firefox/firefox --new-window %u

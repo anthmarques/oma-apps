@@ -34,14 +34,36 @@ target_include_directories(oma_domain INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(oma_domain INTERFACE Qt6::Core)
 
 # 2. Infrastructure layer: testable OS ports and adapters.
-add_library(oma_infra INTERFACE)
-target_include_directories(oma_infra INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(oma_infra INTERFACE oma_domain Qt6::Core)
+add_library(oma_infra STATIC
+  src/infra/i_process_runner.h
+  src/infra/qt_process_runner.h
+  src/infra/qt_process_runner.cpp
+  src/infra/i_filesystem_watcher.h
+  src/infra/package_system_watcher.h
+  src/infra/package_system_watcher.cpp
+)
+target_include_directories(oma_infra PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(oma_infra
+  PUBLIC oma_domain Qt6::Core
+  PRIVATE oma_warnings
+)
 
 # 3. Services layer: focused read/write domain use cases and parsers.
-add_library(oma_services INTERFACE)
-target_include_directories(oma_services INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(oma_services INTERFACE oma_domain oma_infra)
+add_library(oma_services STATIC
+  src/services/desktop_entry_parser.h
+  src/services/desktop_entry_parser.cpp
+  src/services/package_catalog_service.h
+  src/services/package_catalog_service.cpp
+  src/services/application_discovery_service.h
+  src/services/application_discovery_service.cpp
+  src/services/update_check_service.h
+  src/services/update_check_service.cpp
+)
+target_include_directories(oma_services PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(oma_services
+  PUBLIC oma_domain oma_infra
+  PRIVATE oma_warnings
+)
 
 # 4. Omarchy integration layer: live theme, Hyprland rounding, and i18n.
 add_library(oma_omarchy STATIC
@@ -104,10 +126,31 @@ function(oma_add_test target_name source_file)
     list(APPEND test_sources src/resources.qrc)
   endif()
   add_executable(${target_name} ${test_sources})
+  target_include_directories(${target_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
   target_link_libraries(${target_name} PRIVATE ${ARG_LIBS} oma_warnings Qt6::Test)
   add_test(NAME ${target_name} COMMAND ${target_name})
   set_tests_properties(${target_name} PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 endfunction()
+
+oma_add_test(test_desktop_parser tests/test_desktop_parser.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_package_catalog tests/test_package_catalog.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_app_discovery tests/test_app_discovery.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_update_check tests/test_update_check.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_system_watcher tests/test_system_watcher.cpp
+  LIBS oma_infra
+)
 
 oma_add_test(test_theme_translator tests/test_theme_translator.cpp
   LIBS oma_omarchy

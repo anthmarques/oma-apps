@@ -1,0 +1,37 @@
+# Build directories
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+
+# CMake & CTest artifacts
+CMakeUserPresets.json
+compile_commands.json
+Testing/
+
+# Compiler & coverage outputs
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.gcda
+*.gcno
+*.gcov
+
+# Language server & IDE caches
+.cache/
+.clangd/
+.vscode/
+.idea/
+*.kdev4
+*.user
+*.user.*
+*.autosave
+
+# Editor & OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

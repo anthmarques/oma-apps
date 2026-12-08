@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Oma Apps
+Comment=Manage installed applications and system packages
+Exec=oma-apps
+Icon=oma-apps
+Terminal=false
+Categories=System;Settings;Utility;
+StartupWMClass=oma-apps

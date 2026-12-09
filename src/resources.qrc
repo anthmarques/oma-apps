@@ -1,8 +1,15 @@
 <RCC>
     <qresource prefix="/">
         <file alias="Main.qml">ui/Main.qml</file>
+        <file alias="ApplicationsView.qml">ui/ApplicationsView.qml</file>
+        <file alias="PackagesView.qml">ui/PackagesView.qml</file>
+        <file alias="ItemDetailPane.qml">ui/ItemDetailPane.qml</file>
+        <file alias="ConfirmRemovalDialog.qml">ui/ConfirmRemovalDialog.qml</file>
+        <file alias="OperationLogDialog.qml">ui/OperationLogDialog.qml</file>
+        <file alias="ShortcutOverlay.qml">ui/ShortcutOverlay.qml</file>
         <file alias="oma-apps.svg">../share/oma-apps.svg</file>
         <file alias="i18n/en.json">i18n/en.json</file>
         <file alias="i18n/da.json">i18n/da.json</file>
+        <file alias="i18n/ar.json">i18n/ar.json</file>
     </qresource>
 </RCC>

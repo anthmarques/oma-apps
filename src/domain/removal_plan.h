@@ -12,6 +12,7 @@ enum class RemovalTargetKind {
 
 struct RemovalPlan {
     QString targetName = {};
+    QString displayName = {};
     RemovalTargetKind targetKind = RemovalTargetKind::Package;
     QStringList packagesToRemove = {};
     QStringList affectedApps = {};

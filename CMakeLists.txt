@@ -12,7 +12,7 @@ endif()
 
 option(OMA_APPS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 Test)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Core Gui Network Qml Quick QuickControls2 Test)
 
 # Shared strict warning flags applied PRIVATE to all project targets so
 # third-party headers remain unaffected while project code stays warning-free.
@@ -41,6 +41,15 @@ add_library(oma_infra STATIC
   src/infra/i_filesystem_watcher.h
   src/infra/package_system_watcher.h
   src/infra/package_system_watcher.cpp
+  src/infra/i_privilege_runner.h
+  src/infra/pkexec_privilege_runner.h
+  src/infra/pkexec_privilege_runner.cpp
+  src/infra/i_terminal_launcher.h
+  src/infra/omarchy_terminal_launcher.h
+  src/infra/omarchy_terminal_launcher.cpp
+  src/infra/i_app_launcher.h
+  src/infra/desktop_app_launcher.h
+  src/infra/desktop_app_launcher.cpp
 )
 target_include_directories(oma_infra PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(oma_infra
@@ -58,6 +67,12 @@ add_library(oma_services STATIC
   src/services/application_discovery_service.cpp
   src/services/update_check_service.h
   src/services/update_check_service.cpp
+  src/services/removal_analyzer_service.h
+  src/services/removal_analyzer_service.cpp
+  src/services/package_mutation_service.h
+  src/services/package_mutation_service.cpp
+  src/services/webapp_mutation_service.h
+  src/services/webapp_mutation_service.cpp
 )
 target_include_directories(oma_services PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(oma_services
@@ -80,19 +95,38 @@ target_link_libraries(oma_omarchy
 
 # 5. Presentation models & controller layer: Qt bindings and UI facade.
 add_library(oma_models STATIC
+  src/models/format_utils.h
+  src/models/application_list_model.h
+  src/models/application_list_model.cpp
+  src/models/application_filter_model.h
+  src/models/application_filter_model.cpp
+  src/models/package_list_model.h
+  src/models/package_list_model.cpp
+  src/models/package_filter_model.h
+  src/models/package_filter_model.cpp
   src/controllers/app_controller.h
   src/controllers/app_controller.cpp
 )
 target_include_directories(oma_models PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(oma_models
-  PUBLIC oma_domain oma_services Qt6::Core
+  PUBLIC oma_domain oma_services Qt6::Core Qt6::Concurrent
   PRIVATE oma_warnings
 )
 
 # 6. Headless CLI layer: subcommands and JSON serialization (no GUI deps).
-add_library(oma_cli INTERFACE)
-target_include_directories(oma_cli INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(oma_cli INTERFACE oma_domain oma_services)
+add_library(oma_cli STATIC
+  src/cli/cli_parser.h
+  src/cli/cli_parser.cpp
+  src/cli/json_serializer.h
+  src/cli/json_serializer.cpp
+  src/cli/cli_runner.h
+  src/cli/cli_runner.cpp
+)
+target_include_directories(oma_cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(oma_cli
+  PUBLIC oma_domain oma_services
+  PRIVATE oma_warnings
+)
 
 # ---------------------------------------------------------------------------
 # Application Executable
@@ -150,6 +184,32 @@ oma_add_test(test_update_check tests/test_update_check.cpp
 
 oma_add_test(test_system_watcher tests/test_system_watcher.cpp
   LIBS oma_infra
+)
+
+oma_add_test(test_removal_analyzer tests/test_removal_analyzer.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_package_mutation tests/test_package_mutation.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_webapp_mutation tests/test_webapp_mutation.cpp
+  LIBS oma_services
+)
+
+oma_add_test(test_cli tests/test_cli.cpp
+  LIBS oma_cli oma_services
+)
+target_compile_definitions(test_cli PRIVATE OMA_APPS_BINARY="$<TARGET_FILE:oma-apps>")
+add_dependencies(test_cli oma-apps)
+
+oma_add_test(test_models tests/test_models.cpp
+  LIBS oma_models
+)
+
+oma_add_test(test_controller tests/test_controller.cpp
+  LIBS oma_models
 )
 
 oma_add_test(test_theme_translator tests/test_theme_translator.cpp
